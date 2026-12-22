@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: chaintrace-mysql
+    environment:
+      MYSQL_DATABASE: crypto_forensics
+      MYSQL_USER: forensics
+      MYSQL_PASSWORD: forensics_pass
+      MYSQL_ROOT_PASSWORD: root_forensics_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/app/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  mysql_data:
